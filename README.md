@@ -43,7 +43,7 @@ Em vez de manter uma equipe inchada de dezenas de agentes sem contexto compartil
 [Fase 4: Pós-Produção]
         │  Agente 03 (Montagem) ──▶ Agente 02 (Cor/VFX) ──▶ Agente 04 (Som/Foley/Voz) ──▶ Agente 01 (QA)
         ▼
-[Director's Cut & Resumo Executivo] ──▶ Entrega ao Usuário
+[Director's Cut & Packaging YouTube (Opcional)] ──▶ Entrega ao Usuário + A/B Test
 ```
 
 ---
@@ -64,6 +64,8 @@ cinema-studio-orchestrator/
 ├── SKILL.md                 # Orquestrador Principal (Diretor / Roteirista) + Base de Conhecimento
 ├── SETUP_SKILLS.md          # Diagnóstico do ambiente e guia de instalação por motor
 ├── README.md                # Visão geral da arquitetura
+├── modules/
+│   └── youtube-growth-thumbnails.md  # Passo YouTube: Channel Bubble, Retenção 15s, 14 Arquétipos & A/B
 └── agents/
     ├── agente-01-produtor-qa.md
     ├── agente-02-fotografia-vfx.md

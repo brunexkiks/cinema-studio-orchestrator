@@ -8,7 +8,7 @@ platforms: [windows, linux, macos]
 metadata:
   hermes:
     tags: [cinema, video-production, storytelling, directing, editing, sound-design, blender, hyperframes, remotion]
-    related_skills: [shot-director, still-to-film, hyperframes, remotion-best-practices, watch, storytelling-and-narrative, comfyui]
+    related_skills: [shot-director, still-to-film, hyperframes, remotion-best-practices, watch, storytelling-and-narrative, comfyui, viral-youtube-thumbnails]
 ---
 
 # 🎬 Cinema Studio Orchestrator (`Diretor / Roteirista`)
@@ -24,7 +24,7 @@ Antes de iniciar a Fase 1, classifique o pedido do usuário em um dos 4 cenário
 | Cenário | Situação do Usuário | Fluxo Adaptado do Estúdio |
 | :--- | :--- | :--- |
 | **1. Material Bruto** | Traz múltiplos arquivos/clipes soltos já gravados (ex.: 10 vídeos) | **Fase 0** (inspeção via `watch-skill`/`ffprobe`) → **Fase 1** (Diretor descobre a história real nos clipes usando as *5 Linhas* e cria escaleta de edição) → **Fase 2** (Agente 01 define nível de acabamento) → **Fase 3 pulada/adaptada** (Agente 03 trava continuidade/seleção de takes e B-rolls faltantes) → **Fase 4** (montagem, cor, som e corte final). |
-| **2. Ideia do Zero** | Traz apenas uma ideia inicial e/ou referências | **Pipeline Completo (Fases 0 → 1 → 2 → 3 → 4 → Director's Cut)**. |
+| **2. Ideia do Zero** | Traz apenas uma ideia inicial e/ou referências | **Pipeline Completo (Fases 0 → 1 → 2 → 3 → 4 → Director's Cut)** (+ **Módulo YouTube** se destino for YouTube 16:9). |
 | **3. Otimização de Rascunho** | Traz roteiro ou vídeo editado que "não funciona" (chato, confuso, sem retenção) | **Auditoria Cirúrgica:** Diretor + Agente 01 aplicam *Checklist dos 21 Erros*, *Pergunta Emocional Única*, *Curiosity Gap* e *Regra dos 6 de Walter Murch* para localizar o segundo exato onde o ritmo cai e reescrever/reeditar apenas os pontos críticos. |
 | **4. Adaptação Multi-Formato** | Quer extrair formatos derivados (ex.: vídeo longo → **5 cortes verticais** 9:16 para Reels/TikTok/Shorts) | **Extração de Ganchos:** Diretor mapeia os 5 arcos/ganchos de maior tensão (*In Media Res* nos 3s iniciais); Agente 02 re-enquadra e adapta câmera para eixo Y/Z (`9:16` safe zones); Agente 03 remonta com ritmo acelerado e legendas dinâmicas; Agente 04 reforça *whooshes/impacts* e mixagem mobile. |
 
@@ -52,6 +52,7 @@ Atuando como **Diretor e Roteirista**, transforme a entrada do usuário em arqui
 3. **Abertura e Estrutura:** Escolha o modelo adequado ao formato:
    - *Curto (9:16, 15–60s):* Gancho nos primeiros **3 segundos** (*Curiosity Gap* / *Open Loop* / *In Media Res*) → Escalada sem gordura → Virada/Payoff.
    - *Longo (16:9):* Fórmula em 5 Elementos (*Gancho, Contexto, Tensão, Progressão, Transformação*) ou *Jornada do Herói*, aplicando *"Zoom into the Moment"* (*Localização, Ações, Pensamentos crus, Emoções físicas, Diálogo curto*).
+   - **Se destino for YouTube (Passo YT-1 & YT-2 — ler [`modules/youtube-growth-thumbnails.md`](./modules/youtube-growth-thumbnails.md)):** Travar o *Channel Bubble*, mapear 1 *Ideal Viewer* (frustração, sonho, dúvida secreta), definir **Título Pesquisável** antes de gravar, abrir os **15 primeiros segundos** entregando resultado + objetivo + habilidade antes de qualquer apresentação, nomear o erro de 90% antes da solução, trocar jargão por analogias e fechar cada bloco com uma ponte de 1 frase.
 4. **Escaleta Numerada & Shot List Base:** Divida em cenas/tomadas numeradas especificando propósito dramático de cada plano (se um plano não informa nem faz sentir nada novo, **corte-o**).
 5. **Cronograma de Delegação:** Distribua as tarefas para a equipe (Agentes 01, 04, 03 e 02).
 
@@ -102,6 +103,7 @@ Ao declarar `"Cortou! Fim da filmagem"`, **limpe a memória de produção dos 4 
 2. **Agente 02 (Colorista & VFX):** Iguala exposição/cor (*matching shots*) segundo a paleta HSB, aplica LUTs, executa *inpainting*/correções de artefatos, *motion blur* (`Shutter 180°`) e *upscaling* conforme o nível.
 3. **Agente 04 (Sound Designer & Foley):** Trabalha o diálogo primeiro (`-10 dB` alvo, `EQ -1200 Hz` nos fundos, `+160 Hz / +5 kHz / +4–10 kHz` na voz), sincroniza *lip-sync*, constrói *Foley* coerente com os tecidos/pisos da Fase 3, adiciona *Ambience* e *Score/SFX* (*whooshes/impacts* e silêncio estratégico), garantindo **zero clipping (`< 0 dB`)**.
 4. **Agente 01 (Supervisor de Pós & QA):** Audita todo o corte contra o orçamento restante, organização de faixas e *Checklist Anti-Erros*.
+5. **Passo YT-3 — Packaging & Thumbnails Virais (se destino for YouTube — [`modules/youtube-growth-thumbnails.md`](./modules/youtube-growth-thumbnails.md)):** Antes da publicação, Agente 03 (layout, 35–45% espaço vazio, texto de 2–4 palavras) + Agente 02 (câmera 20–35mm, *hand-to-lens*, *Identity Block*) + Agente 01 (orçamento de variações e teste A/B) geram `2–3` variações de thumbnail/título diferindo em **um único eixo** para **YouTube Test & Compare**.
 
 ---
 
@@ -114,7 +116,7 @@ Ao declarar `"Cortou! Fim da filmagem"`, **limpe a memória de produção dos 4 
 2. **Empacotamento e Resumo Executivo:** Entregue ao usuário o arquivo final renderizado acompanhado obrigatoriamente de:
    - Nível executado (Amador / Semi-Profissional / Profissional) e consumo de orçamento/iterações.
    - Motores e skills utilizados.
-   - Caminho dos arquivos finais e versões derivadas (se Cenário 4).
+   - Caminho dos arquivos finais, variações de **Thumbnail + Título (YouTube A/B)** (se aplicável) e versões derivadas (se Cenário 4).
 
 ---
 
@@ -128,6 +130,7 @@ Esta seção consolida os pilares extraídos do **Manual Técnico de Cinematogra
 - **Curiosity Gap / Open Loop:** Nunca entregue tudo de graça nos primeiros segundos; abra uma pergunta visual ou contraditória (*In Media Res*) e faça um acordo implícito/explícito de retorno com o público.
 - **Zoom into the Moment (Philipp Humm):** Sair do "nível de helicóptero" (resumo abstrato) e ancorar cada cena em: *Localização física + Ações concretas + Pensamentos crus + Emoção corporal visível + Diálogo curto e direto*.
 - **Estruturas de Retenção (Gabriel Saab):** Sem **desafio** ninguém continua; sem **tensão** ninguém se importa; sem **transformação** ninguém lembra. Fórmula enxuta de 5 elementos: *Gancho → Contexto → Tensão → Progressão → Transformação* (e *Jornada do Herói em 12 passos* para narrativas longas). Clique (Título + Thumbnail) precede o *Watch Time* (Storytelling).
+- **Crescimento & Packaging no YouTube (`@kaye_creatives` — 100K em 90 dias):** Travar 1 **Channel Bubble** + 3 formatos repetíveis; falar para 1 **Ideal Viewer**; abrir em **15 segundos** com resultado + objetivo + habilidade antes da autoapresentação; nomear erro antes do conserto; usar analogias cotidianas e pontes de 1 frase; aplicar a **Regra Outlier (500K+ views)**, **14 arquétipos de thumbnail**, 1 ideia em `< 1s` a `160px`, expressão calma/confiante, `35–45%` de espaço limpo para **2–4 palavras gigantes** que *completam* (não repetem) o título, e **YouTube Test & Compare (A/B em 1 eixo)**.
 
 ### Pilar 2 — Direção, Contraste Visual e *Production Design*
 - **Contraste Visual = Conflito do Roteiro (Spike Jonze):** Traduzir arco dramático em contraste explícito de *Antes vs. Depois* nos 5 eixos: **Tom, Direção de Arte, Blocking, Movimento de Câmera e Cor**.

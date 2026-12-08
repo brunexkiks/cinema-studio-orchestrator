@@ -63,6 +63,7 @@ Nunca escrever "cena cinematográfica" ou "bonita". Sempre especificar os **6 pa
   - `9:16` (Vertical): priorizar movimentos nos eixos Z e Y (*Push In/Out*, *Tilt*, *Pedestal*, *Crane*, profundidade em camadas); evitar *Trucks/Pans* rápidos demais que estreitam a leitura.
   - `16:9` / `2.39:1` (Horizontal): explorar movimentos laterais (*Trucking*), escala de paisagem e *two-shots* abertos.
 - **Regra de Prompting em Motores IA (Motor B/D):** Sempre separar em 3 blocos explícitos: **[Câmera & Óptica] + [Sujeito & Blocking] + [Ambiente & Luz]**, com âncora visual da Fase 3 (Image-to-Video) quando o nível for Semi-Pro ou Profissional.
+- **Thumbnails Virais YouTube ([`modules/youtube-growth-thumbnails.md`](../modules/youtube-growth-thumbnails.md)):** Colocar a câmera *dentro da cena* (`20–35mm`, *worm's-eye*, *top-down* ou *hand-to-lens*), mantendo o rosto a `0.6–1.5m` da lente com expressão calma/confiante, *Identity Block* rígido (sem embelezamento ou distorção), mãos com 5 dedos naturais e **zero texto gerado pela IA**.
 - **Taxa de Quadros (FPS):** `24 fps` (padrão cinema), `48/60 fps` (ação fluida), `120+ fps` (*slow motion* e *speed ramps* — lembrar de compensar perda de luz aumentando iluminação ou removendo ND).
 
 ---
