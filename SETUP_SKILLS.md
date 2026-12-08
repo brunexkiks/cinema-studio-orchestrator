@@ -1,98 +1,63 @@
 # Diagnóstico do Ambiente & Guia de Instalação (`SETUP_SKILLS.md`)
 
-Este documento registra a **auditoria real do ambiente (Passo 1)** executada antes da criação da skill `cinema-studio-orchestrator` e define exatamente o que já está ativo e o que deve ser instalado para operar no nível **Profissional**.
+Este documento registra a **auditoria real do ambiente** e a **instalação completa das dependências opcionais** para a skill `cinema-studio-orchestrator` operar no nível **Profissional**.
 
 ---
 
-## 1. Auditoria do Ambiente Atual
+## 1. Status Atual do Ambiente (100% das Ferramentas Locais Instaladas)
 
-### 1.1 CLIs e Binários Verificados no Sistema
+### 1.1 Hardware Detectado
+- **GPU:** NVIDIA GeForce RTX 4070 Laptop GPU (`8 GB VRAM`, CUDA `13.3`)
+- **Memória & Disco:** `32 GB RAM`, `~260+ GB` livres em disco
 
-| Ferramenta | Status | Caminho / Detalhes Observados |
+### 1.2 CLIs, Motores e Pacotes Verificados
+
+| Ferramenta / Pacote | Status | Versão / Caminho Verificado |
 | :--- | :---: | :--- |
-| **Git** | ✅ Ativo | `C:\Program Files\Git\cmd\git.exe` |
-| **GitHub CLI (`gh`)** | ✅ Ativo | `C:\Program Files\GitHub CLI\gh.exe` (autenticado como `brunexkiks`, escopos: `repo`, `workflow`, `gist`, `read:org`) |
-| **Python 3.12 (venv Hermes)** | ✅ Ativo | `C:\Users\bamen\AppData\Local\hermes\hermes-agent\venv\Scripts\python.exe` (`numpy`, `openai`, `pillow`, `scipy`, `youtube-transcript-api` instalados) |
-| **Node.js / npm / pnpm** | ✅ Ativo | `node.exe`, `npm.ps1`, `pnpm@11.5.0`, `playwright@1.65.1`, `@anthropic-ai/claude-code` |
-| **uv / uvx** | ✅ Ativo | `C:\Users\bamen\.local\bin\uv.exe` |
-| **FFmpeg** | ✅ Ativo | `ffmpeg-8.1.1-full_build` (com `librubberband`, filtros de áudio/vídeo e encode H.264/MP4) |
-| **Blender** | ✅ Ativo | `Blender 5.2` (`C:\Program Files\Blender Foundation\Blender 5.2\blender.exe`) — validado em modo headless (`bpy`) com EEVEE e Cycles |
-| **yt-dlp** | ❌ Ausente | Não encontrado no `PATH` |
-| **watch-skill CLI** | ⚠️ Parcial | Pasta `~/.watch-skill` e plugin instalados, mas binário/CLI precisa de verificação/instalação (`pip install watch-skill`) |
-| **ComfyUI** | ❌ Ausente | Skill instalada, porém sem instalação local detectada em `~/ComfyUI` ou `C:\ComfyUI` |
-| **Remotion CLI global** | ⚠️ Parcial | Skills instaladas, mas não está instalado globalmente (usar via `npx` por projeto) |
-
-### 1.2 Skills e Plugins Relevantes Já Instalados
-
-- **Direção, Câmera & Storyboard:**
-  - `cinematic-skills`: `shot-director`, `still-to-film`
-  - `viral-storytelling`: `storytelling`, `storytelling-and-narrative`, `data-storytelling`, `tiktok-captions`
-  - `psicologia-persuasao` (retórica, ganchos e psicologia narrativa)
-- **Motor A (Código & Motion Graphics):**
-  - `hyperframes`: `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `captions-overlay`, `changelog-video`, `cut-the-curve`, `motion-doctrine`, `oversized-cursor`, `remotion-to-hyperframes`, `reverse-any-video`, `seam-craft`, `slideshow`, `style-sampling`, `figma`
-  - `remotion-skills`: `remotion-best-practices`, `remotion-create`, `remotion-captions`, `remotion-elements`, `remotion-markup`, `remotion-multimedia`, `remotion-render`, `remotion-studio`, `remotion-maps`
-  - `iart-motion-skills`: `after-effects`, `animation-principles`, `beat-sync-editing`, `caption-animation`, `color-motion`, `countdown-video`, `kinetic-typography`, `logo-animation`, `lower-thirds`, `motion-art-direction`, `motion-background`, `particle-system`, `remotion-video`, `shader-glsl`, `short-form-video`, `shot-composition`, `threejs-animation`
-  - `motion-graphics-skills`: `animated-chart`, `apple-launch-film`, `brand-intake`, `launch-video`, `loop-cover`, `milestone-reveal`, `model-showdown`, `motion-brief-writer`, `motion-effects`, `motion-prompt-writer`, `newsletter-promo`, `reel-export`, `reference-to-motion`, `title-sequence-3d`, `vox-explainer`
-  - `motion-design-skill`: `motion-design`
-  - `~/.hermes/skills`: `manim-video`, `p5js`, `ascii-video`
-- **Motor B (2D, Design & Imagem -> Vídeo):**
-  - Built-in / `~/.agents/skills`: `image`, `image-generator` (subagente nativo), `video`, `canvas-design`, `algorithmic-art`
-  - `~/.hermes/skills`: `comfyui`, `baoyu-article-illustrator`, `baoyu-comic`, `baoyu-infographic`, `pixel-art`
-  - Plugins dedicados: `gbro-collage-broll`, `lemo-opuscar`, `onetake`, `rea-video`, `still-to-film`
-- **Análise de Vídeo, Áudio & Pesquisa:**
-  - `watch-skill`: `watch`, `watching-videos`, `asking-with-evidence`, `extracting-structure`, `the-loop`, `video-memory`, `sharing-results`, `configuring-vision`, `recovering-from-errors`
-  - `~/.agents/skills`: `youtube-content`, `songsee`, `songwriting-and-ai-music`, `heartmula`, `audiocraft`
-  - `elevenlabs-v4-guide`: `elevenlabs-v4-tags`
-- **Infraestrutura & Versionamento:**
-  - `github-auth`, `github-repo-management`, `github-pr-workflow`, `github-code-review`, `github-issues`, `skill-creator`, `agy-customizations`
-
-### 1.3 Diagnóstico dos 4 Motores de Produção
-
-| Motor | Descrição | Status Atual | Capacidade Imediata |
-| :--- | :--- | :---: | :--- |
-| **Motor A (Código)** | Python, Node, HTML/GSAP/Playwright, HyperFrames, Remotion, SVG, FFmpeg | 🟢 **PRONTO (100%)** | Renders determinísticos 9:16 e 16:9, cortes via FFmpeg, legendas, mixagem de áudio, motion graphics |
-| **Motor B (2D -> Vídeo)** | Geração de keyframes/assets + animação (`image-generator`, `still-to-film`, ComfyUI) | 🟡 **PARCIAL** | Subagente `image-generator` e `still-to-film` operacionais; ComfyUI local/cloud ausente |
-| **Motor C (Estúdio 3D)** | Blender 5.2 headless (`bpy`) / `blender-mcp` | 🟢 **OPERACIONAL (CLI)** | Scripts Python completos no Blender 5.2 (EEVEE/Cycles) funcionando; falta apenas `blender-mcp` para controle interativo |
-| **Motor D (Vídeo IA)** | Modelos generativos de vídeo (Veo, Runway, Kling, Luma, Sora, Wan/Hunyuan) + Voz IA | 🔴 **NÃO CONFIGURADO** | Nenhuma API key de vídeo/voz ou servidor ComfyUI Video configurado em `~/.hermes/.env` ou `mcp_config.json` |
-
-### 1.4 Servidores MCP & Chaves de API
-
-- `Antigravity mcp_config.json`: `[]` (nenhum MCP customizado adicionado ainda além dos built-in/plugins: `chrome_devtools`, `cloudrun`, `firebase-mcp-server`).
-- `Hermes mcp_servers`: `[]`.
-- `~/.hermes/.env`: **nenhuma chave de API configurada** para geração de imagem/vídeo/áudio (ex.: `GEMINI_API_KEY`, `FAL_KEY`, `REPLICATE_API_TOKEN`, `ELEVENLABS_API_KEY`, `RUNWAYML_API_SECRET`, `OPENAI_API_KEY`).
+| **Git & GitHub CLI (`gh`)** | ✅ Ativo | `git.exe`, `gh.exe` (autenticado como `brunexkiks`) |
+| **FFmpeg** | ✅ Ativo | `ffmpeg-8.1.1-full_build` (com `librubberband`, filtros de áudio/vídeo e H.264) |
+| **Node.js / Playwright / Claude CLI** | ✅ Ativo | `node.exe`, `pnpm@11.5.0`, `playwright@1.65.1`, `@anthropic-ai/claude-code` |
+| **Blender 5.2 CLI (`blender`)** | ✅ Ativo | `Blender 5.2.1 LTS` no `PATH` (`~/.local/bin/blender.cmd`) — EEVEE & Cycles headless (`bpy`) |
+| **MCP for Blender (`mcp-for-blender`)** | ✅ Ativo | `mcp-for-blender 2.5.2` registrado em `~/.gemini/config/mcp_config.json` + addon instalado no Blender 5.2 |
+| **Watch Skill (`watch-skill`)** | ✅ Ativo | `watch-skill 1.4.3` com todos os extras (`perceive`, `index`, `mcp`, `ocr`, `whisper`, `loop`) — `16/16 checks OK` |
+| **yt-dlp** | ✅ Ativo | `yt-dlp 2026.12.06` (CLI em `~/.local/bin` + biblioteca Python) |
+| **TTS Neural Local & Voz** | ✅ Ativo | `kokoro-onnx 0.6.1`, `edge-tts 7.4.2` (CLI + Python), `espeakng-loader`, `phonemizer` |
+| **Transcrição Offline (Whisper)** | ✅ Ativo | `faster-whisper 1.2.1` + `ctranslate2` + `onnxruntime` |
+| **Áudio, Vídeo & Motion em Python** | ✅ Ativo | `manim 0.22.1`, `moviepy 2.2.1`, `opencv-python 5.1.0`, `librosa 1.0.1`, `pydub 0.25.1`, `soundfile 0.14.0`, `pillow` |
+| **ComfyUI + ComfyUI-Manager** | ✅ Ativo | `comfy-cli 1.29.0` + ComfyUI instalado em `C:\Users\bamen\ComfyUI` com `torch 2.14.1+cu130` (CUDA) |
 
 ---
 
-## 2. O Que Falta para o Nível Máximo (**Profissional**)
+## 2. Diagnóstico dos 4 Motores de Produção
 
-Para liberar todos os recursos do **Nível Profissional** (análise automática de material bruto com transcrição offline, TTS neural realista, upscaling/inpainting/controlnet em fluxo 2D/Vídeo IA, e controle 3D interativo):
+| Motor | Descrição | Status Atual | Capacidade Operacional |
+| :--- | :--- | :---: | :--- |
+| **Motor A (Código)** | Python (`manim`, `moviepy`, `opencv`, `librosa`, `pydub`), Node/Playwright, HyperFrames, Remotion (`npx`), FFmpeg 8.1 | 🟢 **PRONTO (100%)** | Renders determinísticos 9:16/16:9, cortes, legendas, mixagem EQ, motion graphics e thumbnails |
+| **Motor B (2D → Vídeo)** | `ComfyUI` local (CUDA `cu130`), subagente `image-generator`, `still-to-film`, `canvas-design` | 🟢 **PRONTO (Local)** | Flux/SDXL local em `C:\Users\bamen\ComfyUI` (baixar checkpoints sob demanda com `comfy model download`) + `still-to-film` |
+| **Motor C (Estúdio 3D)** | `Blender 5.2.1 LTS` no `PATH` + `mcp-for-blender` addon & MCP | 🟢 **PRONTO (100%)** | Headless `bpy` (EEVEE/Cycles) + controle interativo via MCP |
+| **Motor D (Vídeo IA & Voz)** | `watch-skill` (OCR + Whisper + Scene Detect + Loop), `kokoro-onnx`, `edge-tts`, `ComfyUI` Video | 🟢 **PRONTO (Local)** / 🟡 **Cloud Opcional** | Análise completa de brutos, voz neural gratuita e fluxos locais prontos; APIs pagas em nuvem são opcionais |
 
-### Passo A — Utilitários Essenciais de Análise, Corte e Voz Local (Recomendado Primeiro)
+---
+
+## 3. Operações Rápidas Pós-Instalação
+
+### 3.1 Baixar Checkpoints no ComfyUI (Sob Demanda — RTX 4070 8 GB VRAM)
+Para iniciar o servidor local e baixar um modelo otimizado para 8 GB de VRAM:
 ```powershell
-# 1. Watch Skill + Whisper local + yt-dlp (para Cenário 1: Material Bruto e Cenário 4: Cortes)
-pip install watch-skill yt-dlp faster-whisper
-watch-skill doctor --json
+# Iniciar ComfyUI em background na porta 8188
+comfy --workspace C:\Users\bamen\ComfyUI launch --background
 
-# 2. TTS Neural gratuito/local e manipulação de áudio em Python
-pip install kokoro soundfile pydub librosa moviepy manim
+# Exemplo: Baixar SDXL Base (~6.5 GB — roda com folga em 8 GB VRAM)
+comfy --workspace C:\Users\bamen\ComfyUI model download --url "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/main/sd_xl_base_1.0.safetensors" --relative-path models/checkpoints
 ```
 
-### Passo B — Motor C (Blender MCP Interativo)
-- Manter o **Blender 5.2** no `PATH` ou usar o caminho completo `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe`.
-- Opcional (para controle em tempo real pelo agente além dos scripts `bpy`): instalar o `blender-mcp` via `uvx blender-mcp` e registrar no `mcp_config.json`.
+### 3.2 Ativar a Ponte Interativa no Blender 5.2 (Quando Quiser Usar o MCP Ao Vivo)
+O modo headless (`blender --background --python script.py`) já funciona imediatamente sem abrir janela. Para usar o MCP interativo com a janela aberta:
+1. Abra o **Blender 5.2** → `Edit → Preferences → Add-ons`.
+2. Ative **Interface: MCP for Blender** e clique em **Start MCP Server** na barra lateral (`N`).
 
-### Passo C — Motor B & D (Geração de Imagem/Vídeo IA e Dublagem/Lip-Sync)
-1. **Local gratuito (se houver GPU NVIDIA com ≥ 12 GB VRAM):**
-   - Instalar **ComfyUI** usando a skill `comfyui` (`comfy-cli`) + modelos **Flux** (keyframes/character sheets) + **Wan 2.1 / HunyuanVideo** (Image-to-Video) + **ControlNet / IP-Adapter** (consistência de personagem) + **Real-ESRGAN** (upscaling 4K).
-2. **Via Cloud APIs (configurar apenas as que desejar usar em `~/.hermes/.env`):**
-   - `ELEVENLABS_API_KEY` (ou conectar MCP `https://api.elevenlabs.io/v1/mcp`) — narração emocional com tags v4 e dublagem.
-   - `FAL_KEY` ou `REPLICATE_API_TOKEN` — acesso unificado a **Flux Pro / Kontext** (edição/inpainting), **Kling / Veo / Wan / Seedance** (vídeo IA) e modelos de **Lip-Sync** (Sync/LatentSync/MuseTalk).
-   - `GEMINI_API_KEY` — acesso direto à família Gemini / Veo / Imagen.
-
----
-
-## 3. Regra de Adaptação Automática da Fase 0
-
-Se o ambiente ainda não tiver o Motor D configurado, o **Agente 01 (Produtor Executivo)** **não trava a produção**:
-- Roteia automaticamente para **Motor A** (HyperFrames/HTML+GSAP+FFmpeg), **Motor B** (`image-generator` + `still-to-film` parallax/Ken Burns) e/ou **Motor C** (Blender 5.2 headless EEVEE/Cycles).
-- Informa claramente ao usuário quais recursos do nível escolhido exigem chaves externas e oferece o equivalente local disponível.
+### 3.3 Chaves de API em Nuvem (100% Opcionais)
+Caso deseje usar provedores pagos externos (Veo, Kling, Runway, Flux Pro Cloud, ElevenLabs v4), salve as chaves apenas em `~/.env` ou `~/.hermes/.env` (sem nunca colar chaves no chat):
+- `ELEVENLABS_API_KEY` (narração emocional v4 / dublagem)
+- `FAL_KEY` ou `REPLICATE_API_TOKEN` (vídeo generativo em nuvem e *lip-sync* pesado)
+- `GEMINI_API_KEY` (família Gemini / Imagen / Veo)
