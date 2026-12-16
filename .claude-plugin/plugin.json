@@ -1,0 +1,27 @@
+{
+  "name": "cinema-studio-orchestrator",
+  "description": "4-phase multi-agent cinema studio (1 Director + 4 mutable specialist agents) with guiding slash commands, companion skill installer, and deterministic Python/FFmpeg/Blender CLI tools.",
+  "version": "2.0.0",
+  "author": {
+    "name": "brunexkiks",
+    "url": "https://github.com/brunexkiks/cinema-studio-orchestrator"
+  },
+  "homepage": "https://github.com/brunexkiks/cinema-studio-orchestrator",
+  "repository": "https://github.com/brunexkiks/cinema-studio-orchestrator",
+  "license": "MIT",
+  "keywords": [
+    "cinema",
+    "video-production",
+    "storytelling",
+    "blender",
+    "ffmpeg",
+    "youtube",
+    "shorts",
+    "multi-agent"
+  ],
+  "commands": [
+    "./.claude/commands"
+  ],
+  "skills": "./skills",
+  "agents": "./agents"
+}

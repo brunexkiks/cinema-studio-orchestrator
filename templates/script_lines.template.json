@@ -1,0 +1,26 @@
+{
+  "language": "pt-br",
+  "voice": "pm_alex",
+  "speed": 1.04,
+  "default_pause_sec": 0.08,
+  "lines": [
+    {
+      "id": "shot_01_hook",
+      "text": "Nos primeiros três segundos você precisa abrir uma pergunta visual impossível de ignorar.",
+      "pause_after": 0.06,
+      "j_cut": 0.18
+    },
+    {
+      "id": "shot_02_tension",
+      "text": "Repare como a voz atravessa o corte sem aquele silêncio robótico que mata o ritmo.",
+      "pause_after": 0.08,
+      "j_cut": 0.18
+    },
+    {
+      "id": "shot_03_payoff",
+      "text": "Quando imagem, som e montagem respiram juntos, o espectador assiste até o último frame.",
+      "pause_after": 0.15,
+      "j_cut": 0.0
+    }
+  ]
+}

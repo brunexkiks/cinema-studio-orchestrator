@@ -1,63 +1,80 @@
-# Diagnóstico do Ambiente & Guia de Instalação (`SETUP_SKILLS.md`)
+# 🛠️ SETUP_SKILLS.md — Diagnóstico Automático & Instalação de Motores e Skills Complementares
 
-Este documento registra a **auditoria real do ambiente** e a **instalação completa das dependências opcionais** para a skill `cinema-studio-orchestrator` operar no nível **Profissional**.
-
----
-
-## 1. Status Atual do Ambiente (100% das Ferramentas Locais Instaladas)
-
-### 1.1 Hardware Detectado
-- **GPU:** NVIDIA GeForce RTX 4070 Laptop GPU (`8 GB VRAM`, CUDA `13.3`)
-- **Memória & Disco:** `32 GB RAM`, `~260+ GB` livres em disco
-
-### 1.2 CLIs, Motores e Pacotes Verificados
-
-| Ferramenta / Pacote | Status | Versão / Caminho Verificado |
-| :--- | :---: | :--- |
-| **Git & GitHub CLI (`gh`)** | ✅ Ativo | `git.exe`, `gh.exe` (autenticado como `brunexkiks`) |
-| **FFmpeg** | ✅ Ativo | `ffmpeg-8.1.1-full_build` (com `librubberband`, filtros de áudio/vídeo e H.264) |
-| **Node.js / Playwright / Claude CLI** | ✅ Ativo | `node.exe`, `pnpm@11.5.0`, `playwright@1.65.1`, `@anthropic-ai/claude-code` |
-| **Blender 5.2 CLI (`blender`)** | ✅ Ativo | `Blender 5.2.1 LTS` no `PATH` (`~/.local/bin/blender.cmd`) — EEVEE & Cycles headless (`bpy`) |
-| **MCP for Blender (`mcp-for-blender`)** | ✅ Ativo | `mcp-for-blender 2.5.2` registrado em `~/.gemini/config/mcp_config.json` + addon instalado no Blender 5.2 |
-| **Watch Skill (`watch-skill`)** | ✅ Ativo | `watch-skill 1.4.3` com todos os extras (`perceive`, `index`, `mcp`, `ocr`, `whisper`, `loop`) — `16/16 checks OK` |
-| **yt-dlp** | ✅ Ativo | `yt-dlp 2026.12.06` (CLI em `~/.local/bin` + biblioteca Python) |
-| **TTS Neural Local & Voz** | ✅ Ativo | `kokoro-onnx 0.6.1`, `edge-tts 7.4.2` (CLI + Python), `espeakng-loader`, `phonemizer` |
-| **Transcrição Offline (Whisper)** | ✅ Ativo | `faster-whisper 1.2.1` + `ctranslate2` + `onnxruntime` |
-| **Áudio, Vídeo & Motion em Python** | ✅ Ativo | `manim 0.22.1`, `moviepy 2.2.1`, `opencv-python 5.1.0`, `librosa 1.0.1`, `pydub 0.25.1`, `soundfile 0.14.0`, `pillow` |
-| **ComfyUI + ComfyUI-Manager** | ✅ Ativo | `comfy-cli 1.29.0` + ComfyUI instalado em `C:\Users\bamen\ComfyUI` com `torch 2.14.1+cu130` (CUDA) |
+Não configure no escuro: este repositório possui **diagnóstico automatizado** e **instalador integrado de skills complementares** via `scripts/cinema.py`.
 
 ---
 
-## 2. Diagnóstico dos 4 Motores de Produção
+## 1. Diagnóstico Instantâneo do Ambiente (`Fase 0`)
 
-| Motor | Descrição | Status Atual | Capacidade Operacional |
-| :--- | :--- | :---: | :--- |
-| **Motor A (Código)** | Python (`manim`, `moviepy`, `opencv`, `librosa`, `pydub`), Node/Playwright, HyperFrames, Remotion (`npx`), FFmpeg 8.1 | 🟢 **PRONTO (100%)** | Renders determinísticos 9:16/16:9, cortes, legendas, mixagem EQ, motion graphics e thumbnails |
-| **Motor B (2D → Vídeo)** | `ComfyUI` local (CUDA `cu130`), subagente `image-generator`, `still-to-film`, `canvas-design` | 🟢 **PRONTO (Local)** | Flux/SDXL local em `C:\Users\bamen\ComfyUI` (baixar checkpoints sob demanda com `comfy model download`) + `still-to-film` |
-| **Motor C (Estúdio 3D)** | `Blender 5.2.1 LTS` no `PATH` + `mcp-for-blender` addon & MCP | 🟢 **PRONTO (100%)** | Headless `bpy` (EEVEE/Cycles) + controle interativo via MCP |
-| **Motor D (Vídeo IA & Voz)** | `watch-skill` (OCR + Whisper + Scene Detect + Loop), `kokoro-onnx`, `edge-tts`, `ComfyUI` Video | 🟢 **PRONTO (Local)** / 🟡 **Cloud Opcional** | Análise completa de brutos, voz neural gratuita e fluxos locais prontos; APIs pagas em nuvem são opcionais |
+Na raiz do plugin (`cinema-studio-orchestrator`), execute:
 
----
-
-## 3. Operações Rápidas Pós-Instalação
-
-### 3.1 Baixar Checkpoints no ComfyUI (Sob Demanda — RTX 4070 8 GB VRAM)
-Para iniciar o servidor local e baixar um modelo otimizado para 8 GB de VRAM:
-```powershell
-# Iniciar ComfyUI em background na porta 8188
-comfy --workspace C:\Users\bamen\ComfyUI launch --background
-
-# Exemplo: Baixar SDXL Base (~6.5 GB — roda com folga em 8 GB VRAM)
-comfy --workspace C:\Users\bamen\ComfyUI model download --url "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/main/sd_xl_base_1.0.safetensors" --relative-path models/checkpoints
+```bash
+python scripts/cinema.py doctor
 ```
 
-### 3.2 Ativar a Ponte Interativa no Blender 5.2 (Quando Quiser Usar o MCP Ao Vivo)
-O modo headless (`blender --background --python script.py`) já funciona imediatamente sem abrir janela. Para usar o MCP interativo com a janela aberta:
-1. Abra o **Blender 5.2** → `Edit → Preferences → Add-ons`.
-2. Ative **Interface: MCP for Blender** e clique em **Start MCP Server** na barra lateral (`N`).
+O comando verifica automaticamente GPU/VRAM (`nvidia-smi`), binários (`ffmpeg`, `ffprobe`, `blender`, `node`, `npx`, `yt-dlp`, `watch-skill`, `comfy`, `edge-tts`, `gh`), bibliotecas Python (`Pillow`, `numpy`, `scipy`, `opencv`, `faster-whisper`, `kokoro-onnx`, `soundfile`) e informa quais dos **4 Motores de Produção** estão ativos:
 
-### 3.3 Chaves de API em Nuvem (100% Opcionais)
-Caso deseje usar provedores pagos externos (Veo, Kling, Runway, Flux Pro Cloud, ElevenLabs v4), salve as chaves apenas em `~/.env` ou `~/.hermes/.env` (sem nunca colar chaves no chat):
-- `ELEVENLABS_API_KEY` (narração emocional v4 / dublagem)
-- `FAL_KEY` ou `REPLICATE_API_TOKEN` (vídeo generativo em nuvem e *lip-sync* pesado)
-- `GEMINI_API_KEY` (família Gemini / Imagen / Veo)
+| Motor | Tecnologias | Papel no Estúdio |
+| :--- | :--- | :--- |
+| **Motor A (Código & Edição)** | Python, FFmpeg 8+, Pillow, Node / Remotion | Montagem fluida, Color Grading, EQ/Mixagem, Legendas `<=17 CPS`, Thumbnails 3D |
+| **Motor B (2D → Filme)** | Keyframes + `still-to-film` / Zoompan / ComfyUI | *Character sheets*, *concept frames* e movimento de paralaxe/câmera sobre stills |
+| **Motor C (Estúdio 3D)** | Blender 4.x/5.x Headless GPU (OptiX/CUDA) + `blender-mcp` | Cenas 3D completas, validação em Clay Mode, benchmark de 4 quadros e `Persistent Data` |
+| **Motor D (Áudio/Vídeo IA)** | Kokoro ONNX (offline), Faster-Whisper, Edge-TTS, Watch-Skill, ComfyUI | Narração neural fluida, transcrição com timestamps, percepção de vídeo e geração IA |
+
+---
+
+## 2. Baixar Skills Complementares Automaticamente (`cinema.py skills`)
+
+Veja o catálogo de skills externas que potencializam os 4 agentes:
+
+```bash
+python scripts/cinema.py skills --list
+```
+
+Para baixar e instalar todas de uma vez tanto no **Claude Code (`~/.claude/skills`)** quanto no **diretório universal (`~/.agents/skills`)**:
+
+```bash
+python scripts/cinema.py skills --install all --target both
+```
+
+Ou instale pacotes individuais:
+- `python scripts/cinema.py skills --install cinematic-skills` → instala **`shot-director`** + **`still-to-film`** (`AustinZ21/cinematic-skills`)
+- `python scripts/cinema.py skills --install remotion-skills` → instala **`remotion-best-practices`** (`remotion-dev/skills`)
+- `python scripts/cinema.py skills --install addy-agent-skills` → instala skills de especificação e verificação (`addyosmani/agent-skills`)
+- `python scripts/cinema.py skills --install anthropic-creative` → instala **`frontend-design`** + **`canvas-design`** (`anthropics/skills`)
+
+*(Alternativa via Node `skills` CLI da Vercel: `npx skills add brunexkiks/cinema-studio-orchestrator` e `npx skills add AustinZ21/cinematic-skills`.)*
+
+---
+
+## 3. Instalar Dependências de Sistema para Nível Máximo (`Profissional`)
+
+### Essenciais (Motor A + Voz/Transcrição)
+```bash
+# Windows (winget)
+winget install Gyan.FFmpeg
+winget install OpenJS.NodeJS.LTS
+
+# macOS (Homebrew)
+brew install ffmpeg node
+
+# Pacotes Python do Estúdio
+pip install pillow numpy scipy soundfile faster-whisper kokoro-onnx edge-tts yt-dlp
+```
+
+### Estúdio 3D GPU (Motor C — Blender LTS + MCP)
+```bash
+# Windows
+winget install BlenderFoundation.Blender
+# macOS
+brew install --cask blender
+
+# Opcional: servidor MCP interativo para Blender aberto
+uv tool install mcp-for-blender
+```
+
+### Percepção Visual Avançada (`watch-skill`)
+```bash
+uv tool install "watch-skill[perceive,index,mcp,ocr,whisper,loop]"
+watch-skill doctor
+```

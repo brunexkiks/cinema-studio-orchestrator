@@ -1,0 +1,28 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "grade": "warm-cinema",
+  "shots": [
+    {
+      "id": "shot_01",
+      "path": "./raw/take_01.mp4",
+      "in_sec": 0.0,
+      "duration_sec": 3.1,
+      "speed": 1.0
+    },
+    {
+      "id": "shot_02",
+      "path": "./raw/insert_3d_02.mp4",
+      "in_sec": 0.2,
+      "duration_sec": 2.7,
+      "speed": 1.0
+    },
+    {
+      "id": "shot_03_still_parallax",
+      "path": "./assets/keyframe_03.png",
+      "duration_sec": 2.9,
+      "motion": "push-in"
+    }
+  ]
+}

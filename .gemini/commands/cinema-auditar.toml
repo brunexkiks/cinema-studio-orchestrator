@@ -1,0 +1,9 @@
+description = "Cenário 3 — Audita um vídeo ou roteiro sem retenção, localiza o segundo exato das quedas e propõe correções cirúrgicas."
+prompt = """
+Ative `video-intake-and-rhythm` e `post-production-finishing`.
+Alvo da auditoria: {{args}}
+
+1. Se houver vídeo, execute `cinema.py analyze <video> --transcribe --contact-sheet` e `cinema.py qa <video>`.
+2. Audite o gancho (3s / 15s), Pergunta Emocional Única, cadência de cortes, pausas mortas, Regra dos 6 de Walter Murch e os 21 Erros Fatais.
+3. Entregue diagnóstico cirúrgico com timestamp exato (`MM:SS`), causa da queda, agente responsável (01..04) e comando de correção.
+"""

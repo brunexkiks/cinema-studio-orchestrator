@@ -1,0 +1,10 @@
+description = "Cenário 1 — Analisa vídeos brutos + vídeo de referência (ritmo, cortes/min, J/L-cuts, transcrição) e monta o projeto fluido."
+prompt = """
+Ative as skills `video-intake-and-rhythm` e `cinema-studio-orchestrator` (Cenário 1).
+Arquivos/referências do usuário: {{args}}
+
+1. Rode `python "<PLUGIN_ROOT>/scripts/cinema.py" analyze <brutos...> --reference <referencia> --transcribe --contact-sheet --out-dir ./projeto-cinema/analysis`.
+2. Inspecione visualmente as folhas de contato PNG geradas e os números reais (`avg_shot_sec`, `cuts_per_min`, perfil de ritmo e LUFS).
+3. Inicialize o projeto com `python "<PLUGIN_ROOT>/scripts/cinema.py" init --name "<slug>" --scenario 1 --aspect <16:9|9:16>`.
+4. Monte o Roteiro de Edição Fluido (sem pausas fixas robóticas; use J/L-Cuts e Flow Cuts respeitando a cadência medida na referência) + lista de inserts/3D, e pergunte o nível (Amador, Semi-Profissional ou Profissional) como Agente 01.
+"""

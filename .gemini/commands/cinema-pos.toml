@@ -1,0 +1,9 @@
+description = "Fase 4 — Troca de Chapéus (Edição fluida J/L-cut, Voz/Foley/EQ -1200Hz, Color Grading/Legendas <=17 CPS e QA determinístico)."
+prompt = """
+Ative `post-production-finishing` e `cinema-studio-orchestrator` (Fase 4).
+Alvo: {{args}}
+
+1. Agente 04 (Som/Foley): gere/alinhe voz fluida (`cinema.py tts --pause 0.08`) e mixe 3 camadas com EQ StudioBinder `-1200 Hz` nos fundos e teto `-1.5 dBFS` (`cinema.py mix`).
+2. Agente 03 (Montador) + Agente 02 (Colorista/VFX): finalize a montagem fluida com J/L-cuts, grading e legendas `<= 17 CPS` (`cinema.py finish`).
+3. Agente 01 (QA): execute `cinema.py qa <video_final.mp4> --subtitles <captions.srt>`. Corrija cirurgicamente qualquer reprovação até passar 100% e entregue o Resumo Executivo do Diretor.
+"""

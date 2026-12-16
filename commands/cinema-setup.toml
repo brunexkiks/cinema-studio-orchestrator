@@ -1,0 +1,10 @@
+description = "Fase 0 — Diagnostica motores (FFmpeg, GPU, Blender, TTS, Whisper) e instala skills complementares de cinema."
+prompt = """
+Ative a skill `cinema-studio-orchestrator` (Fase 0).
+Contexto do usuário: {{args}}
+
+1. Rode `python "<PLUGIN_ROOT>/scripts/cinema.py" doctor` para diagnosticar os motores A, B, C e D ativos.
+2. Rode `python "<PLUGIN_ROOT>/scripts/cinema.py" skills --list` para listar as skills complementares recomendadas (`shot-director`, `still-to-film`, `remotion`, `addy-agent-skills`, `watch-skill`).
+3. Se solicitado em `{{args}}`, instale com `python "<PLUGIN_ROOT>/scripts/cinema.py" skills --install <nome|all> --target both`.
+4. Apresente a tabela consolidada de motores ativos, ferramentas detectadas e comandos de instalação pendentes.
+"""

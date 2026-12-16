@@ -1,0 +1,34 @@
+{
+  "name": "cinema-studio-orchestrator",
+  "owner": {
+    "name": "brunexkiks",
+    "url": "https://github.com/brunexkiks"
+  },
+  "metadata": {
+    "description": "Multi-agent cinema studio & video production skills for AI coding agents (Blender 3D, FFmpeg, raw video editing, storytelling, Foley audio, YouTube packaging).",
+    "version": "2.0.0"
+  },
+  "plugins": [
+    {
+      "name": "cinema-studio-orchestrator",
+      "description": "4-phase cinema production studio with 1 Director, 4 mutable specialist agents, slash commands, companion skill installer, and deterministic CLI pipelines.",
+      "version": "2.0.0",
+      "author": {
+        "name": "brunexkiks",
+        "url": "https://github.com/brunexkiks"
+      },
+      "source": "./",
+      "category": "creative",
+      "homepage": "https://github.com/brunexkiks/cinema-studio-orchestrator",
+      "tags": [
+        "video",
+        "cinema",
+        "storytelling",
+        "blender",
+        "ffmpeg",
+        "youtube",
+        "shorts"
+      ]
+    }
+  ]
+}

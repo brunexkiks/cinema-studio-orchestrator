@@ -1,0 +1,6 @@
+{
+  "name": "cinema-studio-orchestrator",
+  "version": "2.0.0",
+  "description": "Multi-agent cinema production studio with 4 phases, 4 context-switching specialist agents, and deterministic CLI video/audio/3D scripts.",
+  "skills": "./skills"
+}

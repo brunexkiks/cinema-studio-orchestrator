@@ -1,0 +1,10 @@
+description = "Fase 3 — Executa o Set Virtual (Agentes 04 Figurino/Cenário, 03 Arte/Continuidade, 02 Fotografia/Câmera/Blender) até o Portão do Diretor."
+prompt = """
+Ative `cinema-studio-orchestrator` (Fase 3) e `blender-3d-studio` (se usar 3D).
+Alvo: {{args}}
+
+1. Agente 04 (Figurino/Cenário): crie character sheets, cenários em 3 camadas com practicals e valide geometria Blender em Clay Mode (`cinema.py blender --mode clay`).
+2. Agente 03 (Diretor de Arte): trave paleta HSB + Leitmotiv e salve `assets/continuity_lock.md`.
+3. Agente 02 (Fotografia/Câmera): defina os 6 parâmetros ópticos por plano, rode benchmark GPU de 4 frames + Persistent Data (`cinema.py blender --mode preview` e `--mode render`) ou prompts `[Câmera] + [Sujeito] + [Ambiente]`, e gere `contact-sheet`.
+4. Portão do Diretor: inspecione visualmente; se aprovado, declare "Cortou! Fim da filmagem" para avançar à Fase 4 (`/cinema-pos`).
+"""

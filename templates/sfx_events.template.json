@@ -1,0 +1,14 @@
+[
+  {
+    "file": "./sfx/whoosh_short.wav",
+    "at_sec": 2.95,
+    "gain_db": -8.0,
+    "note": "J-cut transition whoosh aligned with camera movement"
+  },
+  {
+    "file": "./sfx/foley_cloth_rustle.wav",
+    "at_sec": 4.20,
+    "gain_db": -12.0,
+    "note": "Agente 04 leather jacket movement Foley"
+  }
+]

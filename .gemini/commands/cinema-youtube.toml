@@ -1,0 +1,9 @@
+description = "Módulo YouTube — Estratégia 100K (Título Search-First + Hook 15s), 14 arquétipos Outlier e renderização de Thumbnails A/B 3D."
+prompt = """
+Ative `youtube-packaging-and-shorts` e consulte `references/youtube-thumbnails.md`.
+Alvo: {{args}}
+
+1. Defina Channel Bubble, Ideal Viewer, 3 Títulos Search-First e o Hook dos primeiros 15 segundos (resultado + objetivo + habilidade).
+2. Selecione 3 conceitos dentre os 14 Arquétipos Outlier (35-45% fundo vazio, expressão calma/confiante, câmera 20-35mm, zero texto gerado por IA).
+3. Renderize 2 a 3 variações A/B com tipografia 3D de 2-4 palavras complementares usando `cinema.py thumbnail` para YouTube Test & Compare.
+"""

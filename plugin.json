@@ -1,0 +1,29 @@
+{
+  "name": "cinema-studio-orchestrator",
+  "displayName": "Cinema Studio Orchestrator",
+  "version": "2.0.0",
+  "description": "Estudio de cinema multi-agente em 4 fases (1 Diretor + 4 Agentes mutaveis) com comandos slash, instalador de skills complementares e scripts CLI deterministas (FFmpeg, Blender 3D, TTS/Foley, YouTube Thumbnails e Shorts).",
+  "author": {
+    "name": "brunexkiks"
+  },
+  "repository": "https://github.com/brunexkiks/cinema-studio-orchestrator",
+  "license": "MIT",
+  "skills": "./skills",
+  "commands": "./commands",
+  "agents": "./agents",
+  "keywords": [
+    "cinema",
+    "video",
+    "storytelling",
+    "blender",
+    "ffmpeg",
+    "youtube",
+    "editing"
+  ],
+  "suggestedPrompts": [
+    "/cinema-setup Diagnosticar meu ambiente e instalar skills complementares",
+    "/cinema-bruto Analisar meus videos brutos + video de referencia e montar um projeto fluido",
+    "/cinema-roteiro Criar concepcao, roteiro e escaleta do zero sobre um tema",
+    "/cinema-youtube Gerar packaging de titulo + 3 variacoes de thumbnail viral para YouTube"
+  ]
+}

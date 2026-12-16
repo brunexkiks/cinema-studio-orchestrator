@@ -1,0 +1,9 @@
+description = "Cenário 4 — Extrai múltiplos cortes verticais 9:16 (Shorts/Reels/TikTok) de um vídeo longo 16:9 com ganchos, reframe e legendas."
+prompt = """
+Ative `youtube-packaging-and-shorts` e `video-intake-and-rhythm` (Cenário 4).
+Alvo: {{args}}
+
+1. Rode `cinema.py analyze <video_longo> --transcribe` para mapear os melhores ganchos e arcos de tensão.
+2. Extraia os cortes `9:16` (`1080x1920`) com `cinema.py shorts <video_longo> --count 5 --mode crop` (ou `--segments`).
+3. Valide cada corte com `cinema.py qa` e entregue tabela com ganchos, durações e arquivos prontos.
+"""
