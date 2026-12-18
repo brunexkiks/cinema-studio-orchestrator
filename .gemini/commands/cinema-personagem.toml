@@ -1,0 +1,10 @@
+description = "Cria personagens magnéticos (3 Sliders, Ferida/Mentira, Want vs Need, Antagonista-Espelho) e escaleta viciante (MAS/PORTANTO + Loops) validados por CLI."
+prompt = """
+Ative a skill `magnetic-screenwriting-and-characters` e consulte `references/magnetic-characters-and-screenwriting.md`.
+Ideia / tema do usuário: {{args}}
+
+1. Inicialize o projeto (se necessário) com `python "<PLUGIN_ROOT>/scripts/cinema.py" init --name "<slug>"`.
+2. Preencha `<projeto>/assets/character_bible.md` com: 3 Sliders de Sanderson (mín. 2 >= 8/10, Proatividade >= 6/10), Paradoxo Magnético + Save the Cat, Ferida Fantasma, Mentira Interna, Want vs Need, Antagonista-Espelho com argumento sedutor, Tique Somático, Objeto-Totem e Idioleto.
+3. Estruture a Escaleta conectando 100% das cenas com `[MAS]` ou `[PORTANTO]` (zero "e então"), Loop Stacking e Dilema Impossível no clímax, salvando as falas em `<projeto>/voice/script_lines.json`.
+4. Valide com `python "<PLUGIN_ROOT>/scripts/cinema.py" audit-script "<projeto>/assets/character_bible.md" --script-json "<projeto>/voice/script_lines.json"` até obter `"passed": true`.
+"""

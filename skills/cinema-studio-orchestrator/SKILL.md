@@ -37,11 +37,12 @@ Encontre `scripts/cinema.py` na pasta raiz deste plugin (`<PLUGIN_ROOT>`, ex.: `
    ```bash
    python "<PLUGIN_ROOT>/scripts/cinema.py" init --name "<slug>" --scenario <1|2|3|4> --aspect <16:9|9:16>
    ```
-3. Construa (consultando `references/storytelling-retention.md`):
+3. Construa (ativando `skills/magnetic-screenwriting-and-characters/SKILL.md` e consultando `references/storytelling-retention.md` + `references/magnetic-characters-and-screenwriting.md`):
    - **5 Linhas de Tim Runia:** `1. Situação → 2. Desejo → 3. Conflito → 4. Mudança → 5. Resultado`.
+   - **Bíblia de Personagem Magnético (`<projeto>/assets/character_bible.md`):** 3 Sliders de Sanderson (`>= 2` acima de `8/10`), Paradoxo + *Save the Cat*, *Ghost/Lie/Want vs. Need*, Antagonista-Espelho, Tique Somático e Objeto-Totem.
    - **Pergunta Emocional Única** + **Contraste Visual Antes vs. Depois** (Tom, Arte, Blocking, Câmera, Cor).
    - **Gancho:** `3s` iniciais *In Media Res* (curtos `9:16`) ou `15s` entregando resultado + objetivo + habilidade antes de apresentação (YouTube `16:9` — ler `skills/youtube-packaging-and-shorts/SKILL.md`).
-   - **Escaleta Numerada** + `<projeto>/voice/script_lines.json` (usando pausas naturais curtas `0.06–0.12s` e `j_cut: 0.18`).
+   - **Escaleta Causal (`[MAS]` / `[PORTANTO]`, zero `"e então"`)** + `<projeto>/voice/script_lines.json` (pausas curtas `0.06–0.12s` e `j_cut: 0.18`), validada via `cinema.py audit-script`.
 
 ### FASE 2 — Pré-Produção (`Agente 01: Produtor Executivo`)
 Leia `agents/agente-01-produtor-qa.md` (Chapéu A):

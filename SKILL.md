@@ -20,7 +20,8 @@ Localize `scripts/cinema.py` na pasta raiz desta skill (`<PLUGIN_ROOT>`) e use o
 | :--- | :--- | :--- |
 | `/cinema-setup` | `python "<PLUGIN_ROOT>/scripts/cinema.py" doctor` e `skills --list` | **Fase 0:** Auditar GPU, FFmpeg, Blender, Kokoro/Whisper e baixar skills complementares (`--install all`). |
 | `/cinema-bruto` | `python "<PLUGIN_ROOT>/scripts/cinema.py" analyze <brutos> --reference <ref> --transcribe --contact-sheet` | **Cenário 1:** Usuário traz vídeos brutos + referência de estilo/ritmo. Extrai `avg_shot_sec`, `cuts_per_min` e receita de *J/L-Cuts*. |
-| `/cinema-roteiro` | `python "<PLUGIN_ROOT>/scripts/cinema.py" init --name <slug> --scenario <1..4>` | **Fases 1 e 2:** Cria 5 Linhas, Pergunta Emocional Única, Escaleta + `script_lines.json` e pergunta o Nível ao usuário (**Agente 01**). |
+| `/cinema-personagem` | `python "<PLUGIN_ROOT>/scripts/cinema.py" audit-script <character_bible.md>` | **Dramaturgia Viciante:** Cria personagens magnéticos (3 Sliders, Ferida/Mentira, *Want vs. Need*, Antagonista-Espelho) e escaleta causal (`MAS/PORTANTO`). |
+| `/cinema-roteiro` | `python "<PLUGIN_ROOT>/scripts/cinema.py" init` + `audit-script` | **Fases 1 e 2:** Cria 5 Linhas, Bíblia de Personagem, Escaleta Causal + `script_lines.json` e pergunta o Nível (**Agente 01**). |
 | `/cinema-filmar` | `python "<PLUGIN_ROOT>/scripts/cinema.py" blender --mode clay\|preview\|render` + `contact-sheet` | **Fase 3:** Set Virtual (`Agente 04 → 03 → 02`) até o Portão do Diretor (`"Cortou! Fim da filmagem"`). |
 | `/cinema-pos` | `python "<PLUGIN_ROOT>/scripts/cinema.py" tts`, `mix`, `finish` e `qa` | **Fase 4:** Troca de Chapéus — voz fluida (`--pause 0.08`), mixagem `-1200 Hz` / `-1.5 dBFS`, montagem contínua e QA. |
 | `/cinema-auditar` | `python "<PLUGIN_ROOT>/scripts/cinema.py" analyze` + `qa` | **Cenário 3:** Audita roteiro ou vídeo sem retenção e aponta correção cirúrgica por timestamp e agente. |
@@ -35,10 +36,11 @@ Carregue sob demanda apenas o módulo da etapa atual para preservar foco e janel
 
 ### Skills Operacionais (`skills/`)
 1. [`skills/cinema-studio-orchestrator/SKILL.md`](./skills/cinema-studio-orchestrator/SKILL.md) — Máquina de Estados completa das **4 Fases + Fase 0**, *Common Rationalizations*, *Red Flags* e *Verification*.
-2. [`skills/video-intake-and-rhythm/SKILL.md`](./skills/video-intake-and-rhythm/SKILL.md) — Decupagem técnica de material bruto e clonagem matemática de ritmo de vídeos de referência.
-3. [`skills/blender-3d-studio/SKILL.md`](./skills/blender-3d-studio/SKILL.md) — Produção 3D no Blender (Clay Mode ocultando cascas atmosféricas, benchmark GPU de 4 quadros e `Persistent Data`).
-4. [`skills/post-production-finishing/SKILL.md`](./skills/post-production-finishing/SKILL.md) — Voz neural fluida, engenharia sonora StudioBinder (`-1200 Hz` vocal pocket), montagem *J/L-cut* e portão `qa`.
-5. [`skills/youtube-packaging-and-shorts/SKILL.md`](./skills/youtube-packaging-and-shorts/SKILL.md) — Framework YouTube 100K (`@kaye_creatives`), 14 Arquétipos Outlier de Thumbnail + tipografia 3D A/B e extrator `9:16`.
+2. [`skills/magnetic-screenwriting-and-characters/SKILL.md`](./skills/magnetic-screenwriting-and-characters/SKILL.md) — Engenharia de personagens magnéticos (*3 Sliders, Ghost/Lie, Want vs. Need, Antagonista-Espelho, Idioleto*) e roteiro viciante (*MAS/PORTANTO, Loop Stacking, Dilemas*).
+3. [`skills/video-intake-and-rhythm/SKILL.md`](./skills/video-intake-and-rhythm/SKILL.md) — Decupagem técnica de material bruto e clonagem matemática de ritmo de vídeos de referência.
+4. [`skills/blender-3d-studio/SKILL.md`](./skills/blender-3d-studio/SKILL.md) — Produção 3D no Blender (Clay Mode ocultando cascas atmosféricas, benchmark GPU de 4 quadros e `Persistent Data`).
+5. [`skills/post-production-finishing/SKILL.md`](./skills/post-production-finishing/SKILL.md) — Voz neural fluida, engenharia sonora StudioBinder (`-1200 Hz` vocal pocket), montagem *J/L-cut* e portão `qa`.
+6. [`skills/youtube-packaging-and-shorts/SKILL.md`](./skills/youtube-packaging-and-shorts/SKILL.md) — Framework YouTube 100K (`@kaye_creatives`), 14 Arquétipos Outlier de Thumbnail + tipografia 3D A/B e extrator `9:16`.
 
 ### Os 4 Agentes Mutáveis (`agents/` — Troca de Chapéus Fase 2/3 ⇄ Fase 4)
 - **Agente 01** ([`agents/agente-01-produtor-qa.md`](./agents/agente-01-produtor-qa.md)): **Produtor Executivo** (orçamento e pergunta obrigatória de nível: *Amador / Semi-Profissional / Profissional*) ⇄ **Supervisor de Pós & QA** (`cinema.py qa`).
@@ -47,6 +49,7 @@ Carregue sob demanda apenas o módulo da etapa atual para preservar foco e janel
 - **Agente 02** ([`agents/agente-02-fotografia-vfx.md`](./agents/agente-02-fotografia-vfx.md)): **Diretor de Fotografia & Câmera** (6 parâmetros ópticos, 38 movimentos, `cinema.py blender`) ⇄ **Colorista & VFX** (grading HSB, *upscaling*, vinheta).
 
 ###📚 Base de Conhecimento (`references/`)
+- [`references/magnetic-characters-and-screenwriting.md`](./references/magnetic-characters-and-screenwriting.md) — 3 Sliders de Sanderson, *Ghost/Lie/Want vs. Need*, Antagonista-Espelho, teste causal `MAS/PORTANTO`, Dilemas de McKee e subtexto.
 - [`references/storytelling-retention.md`](./references/storytelling-retention.md) — 5 Linhas de Tim Runia, Pergunta Emocional Única, Zoom into the Moment, Regra dos 6 de Walter Murch, 7 Cortes e 21 Erros Fatais.
 - [`references/cinematography-manual.md`](./references/cinematography-manual.md) — 9 planos, 9 ângulos, óptica de lentes, Lei do Inverso do Quadrado, temperatura Kelvin e prompting `[Câmera] + [Sujeito] + [Ambiente]`.
 - [`references/sound-engineering.md`](./references/sound-engineering.md) — 4 barramentos acústicos, curva StudioBinder de EQ (`-1200 Hz` nos fundos, `+160 Hz / +5 kHz` na voz), *sidechain ducking* e teto `-1.5 dBFS`.

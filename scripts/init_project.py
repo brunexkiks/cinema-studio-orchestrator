@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-from _env import emit_json, log
+from _env import PLUGIN_ROOT, emit_json, log
 
 
 def slugify(value: str) -> str:
@@ -131,12 +131,18 @@ def main(argv: Optional[list[str]] = None) -> None:
             encoding="utf-8",
         )
 
+    bible_path = root / "assets" / "character_bible.md"
+    bible_tmpl = PLUGIN_ROOT / "templates" / "character_bible.template.md"
+    if not bible_path.exists() and bible_tmpl.is_file():
+        bible_path.write_text(bible_tmpl.read_text(encoding="utf-8"), encoding="utf-8")
+
     log(f"Initialized project '{slug}' at {root}")
     emit_json(
         {
             "status": "ok",
             "project_dir": str(root),
             "project_json": str(proj_file),
+            "character_bible_md": str(bible_path),
             "script_lines_json": str(script_path),
             "edit_manifest_json": str(manifest_path),
             "continuity_lock_md": str(continuity_path),

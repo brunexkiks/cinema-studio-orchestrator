@@ -13,6 +13,7 @@ SUBCOMMANDS: dict[str, tuple[str, str]] = {
     "doctor": ("doctor.py", "Phase 0 — Audit GPU, FFmpeg, Blender, TTS, Whisper, and active production engines"),
     "skills": ("install_companion_skills.py", "List or download companion cinema skills + local self-install"),
     "init": ("init_project.py", "Scaffold a standardized 4-phase cinema project directory & project.json"),
+    "audit-script": ("audit_script.py", "Phase 1 — Audit Character Bible (3 Sliders, Want/Need, MAS/PORTANTO) & script hook"),
     "analyze": ("analyze_video.py", "Scenario 1 & 3 — Inspect raw clips & reference video cut cadence/loudness/Whisper"),
     "contact-sheet": ("contact_sheet.py", "Generate timecoded NxM PNG contact sheets for visual inspection"),
     "tts": ("tts_sync.py", "Phase 4 (Agente 04) — Fluid voiceover synthesis (Kokoro/Edge-TTS) or Whisper alignment + SRT"),

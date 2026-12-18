@@ -1,9 +1,9 @@
 description = "Fases 1 e 2 — Cria concepção (5 Linhas), roteiro de retenção, escaleta numerada e seleção de nível (Agente 01)."
 prompt = """
-Ative a skill `cinema-studio-orchestrator` (Fases 0, 1 e 2).
+Ative as skills `cinema-studio-orchestrator` (Fases 0, 1 e 2) e `magnetic-screenwriting-and-characters`.
 Ideia do usuário: {{args}}
 
 1. Confirme motores ativos com `python "<PLUGIN_ROOT>/scripts/cinema.py" doctor` e inicialize o projeto com `python "<PLUGIN_ROOT>/scripts/cinema.py" init --name "<slug>" --scenario 2`.
-2. Desenvolva: (a) Núcleo em 5 Linhas de Tim Runia, (b) Pergunta Emocional Única e Contraste Visual nos 5 eixos, (c) Gancho (3s para 9:16 ou 15s resultado+objetivo+habilidade para YouTube 16:9), (d) Escaleta Numerada + `<projeto>/voice/script_lines.json` com pausas naturais curtas (`0.08s`).
+2. Desenvolva: (a) Núcleo em 5 Linhas de Tim Runia + Pergunta Emocional Única, (b) `<projeto>/assets/character_bible.md` (3 Sliders, Paradoxo, Ferida/Mentira Want vs Need, Antagonista-Espelho, Tique Somático e Objeto-Totem), (c) Gancho (3s para 9:16 ou 15s para YouTube 16:9), (d) Escaleta Causal (`[MAS]` / `[PORTANTO]`, zero "e então") + `<projeto>/voice/script_lines.json` e valide com `python "<PLUGIN_ROOT>/scripts/cinema.py" audit-script "<projeto>/assets/character_bible.md" --script-json "<projeto>/voice/script_lines.json"`.
 3. Como Agente 01 (Produtor Executivo), apresente o escopo e pergunte obrigatoriamente qual nível o usuário aprova: Amador, Semi-Profissional ou Profissional.
 """

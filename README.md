@@ -3,8 +3,8 @@
 **Plugin e pacote de skills executáveis de produção audiovisual e storytelling cinematográfico** para **Claude Code**, **Antigravity**, **Gemini CLI**, **Codex** e **Cursor**.
 
 Em vez de apenas textos teóricos, este repositório entrega:
-1. **8 Comandos Slash Guiados** (`/cinema-setup`, `/cinema-bruto`, `/cinema-roteiro`, `/cinema-filmar`, `/cinema-pos`, `/cinema-auditar`, `/cinema-cortes`, `/cinema-youtube`).
-2. **13 Ferramentas CLI Determinísticas em Python** (`scripts/cinema.py`) para diagnóstico de hardware, download de skills complementares, análise matemática de ritmo de vídeos de referência, renderização Blender 3D GPU com Clay Mode e benchmark, síntese/alinhamento fluido de voz (sem pausas robóticas), mixagem em 3 camadas com EQ `-1200 Hz`, montagem com *J/L-Cuts*, extração de Shorts `9:16`, thumbnails 3D A/B para YouTube e portão de QA.
+1. **9 Comandos Slash Guiados** (`/cinema-setup`, `/cinema-personagem`, `/cinema-bruto`, `/cinema-roteiro`, `/cinema-filmar`, `/cinema-pos`, `/cinema-auditar`, `/cinema-cortes`, `/cinema-youtube`).
+2. **14 Ferramentas CLI Determinísticas em Python** (`scripts/cinema.py`) para diagnóstico de hardware, download de skills complementares, auditoria de roteiro/personagens magnéticos (`audit-script`), análise matemática de ritmo de vídeos de referência, renderização Blender 3D GPU com Clay Mode e benchmark, síntese/alinhamento fluido de voz (sem pausas robóticas), mixagem em 3 camadas com EQ `-1200 Hz`, montagem com *J/L-Cuts*, extração de Shorts `9:16`, thumbnails 3D A/B para YouTube e portão de QA.
 3. **Arquitetura Enxuta de 1 Diretor + 4 Agentes Mutáveis (*Context Switching*)** que trocam de chapéu entre **Produção** e **Pós-Produção**.
 
 ---
@@ -69,7 +69,8 @@ python scripts/cinema.py skills --install all --target both
 | :--- | :--- |
 | `/cinema-setup` | Audita GPU, FFmpeg, Blender, Kokoro TTS e Whisper (`cinema.py doctor`) e baixa skills complementares (`cinema.py skills`). |
 | `/cinema-bruto` | **Cenário 1:** Analisa seus vídeos brutos + um vídeo de referência (`--reference`), extraindo cortes/min, duração média de plano, transcrição e gerando roteiro de edição fluido sem pausas robóticas. |
-| `/cinema-roteiro` | **Cenário 2 (Fases 1–2):** Cria concepção em 5 Linhas, Pergunta Emocional Única, escaleta numerada, inicializa `project.json` e aciona o Agente 01 para escolha do nível (*Amador / Semi-Pro / Profissional*). |
+| `/cinema-personagem` | **Dramaturgia Viciante:** Cria personagens magnéticos (`character_bible.md`: 3 Sliders de Sanderson, Ferida/Mentira, *Want vs. Need*, Antagonista-Espelho, Tique Somático e Objeto-Totem) + Escaleta Causal `MAS / PORTANTO` validada via `cinema.py audit-script`. |
+| `/cinema-roteiro` | **Cenário 2 (Fases 1–2):** Cria concepção em 5 Linhas, Bíblia de Personagem, Pergunta Emocional Única, escaleta causal, inicializa `project.json` e aciona o Agente 01 para escolha do nível (*Amador / Semi-Pro / Profissional*). |
 | `/cinema-filmar` | **Fase 3:** Executa a linha de montagem visual (Agente 04 Figurino/Cenário/Clay Mode → Agente 03 Paleta HSB/Continuidade → Agente 02 Óptica/Câmera/Blender GPU) até o Portão do Diretor. |
 | `/cinema-pos` | **Fase 4:** Faz a Troca de Chapéus — voz neural fluida (`--pause 0.08`), mixagem com EQ `-1200 Hz` nos fundos e teto `-1.5 dBFS`, montagem *J/L-cut*, *color grading*, legendas `<= 17 CPS` e QA automático. |
 | `/cinema-auditar` | **Cenário 3:** Audita um vídeo ou roteiro que não retém público, apontando o segundo exato das quedas e a correção cirúrgica. |
